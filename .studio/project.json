@@ -1,0 +1,1388 @@
+{
+  "schemaVersion": 1,
+  "id": "prj_2vSfN8iI_J",
+  "name": "Radoran (2)",
+  "createdAt": "2026-11-25T14:08:56.766Z",
+  "updatedAt": "2026-11-27T13:39:48.144Z",
+  "theme": {
+    "app": {
+      "seedColor": "#1A7030",
+      "themeMode": "system",
+      "useMaterial3": true
+    },
+    "colors": [],
+    "textStyles": []
+  },
+  "state": {
+    "variables": [
+      {
+        "id": "var_WgCc8AUw6F",
+        "name": "username",
+        "type": "string",
+        "initial": "",
+        "scope": {
+          "type": "screen",
+          "screenId": "scr_nUD9cyT8BK"
+        }
+      },
+      {
+        "id": "var_OiGEQqvx2d",
+        "name": "password",
+        "type": "string",
+        "initial": "",
+        "scope": {
+          "type": "screen",
+          "screenId": "scr_nUD9cyT8BK"
+        }
+      },
+      {
+        "id": "var_EwS-D8n7wH",
+        "name": "auth",
+        "type": "bool",
+        "initial": false,
+        "persist": true,
+        "scope": {
+          "type": "app"
+        }
+      },
+      {
+        "id": "var_sGbMQUv1wo",
+        "name": "usernameCopy",
+        "type": "string",
+        "initial": "",
+        "scope": {
+          "type": "screen",
+          "screenId": "scr_kJRaCs6-0B"
+        }
+      },
+      {
+        "id": "var_zmnMdDXK-p",
+        "name": "passwordCopy",
+        "type": "string",
+        "initial": "",
+        "scope": {
+          "type": "screen",
+          "screenId": "scr_kJRaCs6-0B"
+        }
+      }
+    ]
+  },
+  "functions": [
+    {
+      "id": "fn_SekrvknOC3",
+      "name": "signIn",
+      "body": "// TODO: implement signIn\nprint(arg1);\nprint(arg2);"
+    }
+  ],
+  "routing": {
+    "guards": [
+      {
+        "id": "grd_I5h9i1QtQe",
+        "name": "AdminGuard",
+        "condition": {
+          "type": "not",
+          "item": {
+            "type": "compare",
+            "left": {
+              "type": "variable",
+              "variableId": "var_EwS-D8n7wH"
+            },
+            "op": "eq",
+            "right": {
+              "type": "value",
+              "value": true
+            }
+          }
+        },
+        "redirectTo": "scr_nUD9cyT8BK",
+        "scope": {
+          "mode": "except",
+          "screenIds": [
+            "scr_nUD9cyT8BK",
+            "scr_kJRaCs6-0B"
+          ]
+        }
+      }
+    ]
+  },
+  "screens": [
+    {
+      "id": "scr_nUD9cyT8BK",
+      "name": "Login",
+      "width": 393,
+      "height": 852,
+      "root": {
+        "id": "nod_gQSpTTsb5b",
+        "type": "Column",
+        "props": {
+          "mainAxisAlignment": "center",
+          "crossAxisAlignment": "end",
+          "mainAxisSize": "max",
+          "spacing": 2
+        },
+        "children": [
+          {
+            "id": "nod_ajqHKNx6Go",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "center",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_92BVFyCiJz",
+                "type": "Image",
+                "props": {
+                  "asset": "ast_NfRGi0-OCu",
+                  "fit": "cover",
+                  "width": 120,
+                  "height": 120
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "nod_2lhGehCEm5",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_NVINvc6vn-",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_kd6j90Jf5e",
+                    "type": "Container",
+                    "props": {
+                      "height": 45,
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "borderRadius": 12,
+                        "shape": "rectangle"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_F6_nDXTSJr",
+                        "type": "TextField",
+                        "props": {
+                          "hintText": "Username",
+                          "prefixIcon": "person",
+                          "prefixIconSize": 17,
+                          "border": "underline",
+                          "filled": true,
+                          "obscureText": false,
+                          "enabled": true,
+                          "keyboardType": "text",
+                          "hintStyle": {
+                            "fontSize": 14
+                          },
+                          "onChanged": {
+                            "type": "flow",
+                            "nodes": [
+                              {
+                                "id": "nod_eRjE89sq0a",
+                                "position": {
+                                  "x": 0,
+                                  "y": 150
+                                },
+                                "body": {
+                                  "type": "update",
+                                  "variableId": "var_WgCc8AUw6F",
+                                  "op": "set",
+                                  "value": {
+                                    "type": "event"
+                                  }
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_eRjE89sq0a"
+                              }
+                            ],
+                            "start": {
+                              "x": 0,
+                              "y": 0
+                            }
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nod_Yk9lyDk5wg",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_hIV7Uwq_w0",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_C4xkC1UCll",
+                    "type": "Container",
+                    "props": {
+                      "height": 45,
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "shape": "rectangle"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_TpEg0U5RX4",
+                        "type": "TextField",
+                        "props": {
+                          "hintText": "Password",
+                          "prefixIcon": "lock",
+                          "prefixIconSize": 17,
+                          "suffixIcon": "visibility",
+                          "border": "underline",
+                          "filled": true,
+                          "obscureText": true,
+                          "enabled": true,
+                          "keyboardType": "text",
+                          "hintStyle": {
+                            "fontSize": 14
+                          },
+                          "onChanged": {
+                            "type": "flow",
+                            "nodes": [
+                              {
+                                "id": "nod_eRjE89sq0a",
+                                "position": {
+                                  "x": 0,
+                                  "y": 150
+                                },
+                                "body": {
+                                  "type": "update",
+                                  "variableId": "var_OiGEQqvx2d",
+                                  "op": "set",
+                                  "value": {
+                                    "type": "event"
+                                  }
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_eRjE89sq0a"
+                              }
+                            ],
+                            "start": {
+                              "x": 0,
+                              "y": 0
+                            }
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nod_zc81keJY_P",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_QaMpqNp0gI",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_yUlzKODkba",
+                    "type": "Container",
+                    "props": {
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "color": {
+                          "hex": "#E0E0E0"
+                        },
+                        "borderRadius": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_-CpB30RKgU",
+                        "type": "Button",
+                        "props": {
+                          "label": "Sign In",
+                          "variant": "filled",
+                          "enabled": true,
+                          "onPressed": {
+                            "type": "flow",
+                            "name": "loginFlow",
+                            "nodes": [
+                              {
+                                "id": "nod_IRY_Az9-Pe",
+                                "position": {
+                                  "x": -272,
+                                  "y": 37
+                                },
+                                "body": {
+                                  "type": "call",
+                                  "name": "signIn",
+                                  "args": [
+                                    {
+                                      "type": "variable",
+                                      "variableId": "var_WgCc8AUw6F"
+                                    },
+                                    {
+                                      "type": "variable",
+                                      "variableId": "var_OiGEQqvx2d"
+                                    }
+                                  ],
+                                  "await": true
+                                }
+                              },
+                              {
+                                "id": "nod_d6SKP3j55P",
+                                "position": {
+                                  "x": -296,
+                                  "y": 193
+                                },
+                                "body": {
+                                  "type": "if",
+                                  "condition": {
+                                    "type": "and",
+                                    "items": [
+                                      {
+                                        "type": "compare",
+                                        "left": {
+                                          "type": "variable",
+                                          "variableId": "var_WgCc8AUw6F"
+                                        },
+                                        "op": "eq",
+                                        "right": {
+                                          "type": "value",
+                                          "value": "mila"
+                                        }
+                                      },
+                                      {
+                                        "type": "compare",
+                                        "left": {
+                                          "type": "variable",
+                                          "variableId": "var_OiGEQqvx2d"
+                                        },
+                                        "op": "eq",
+                                        "right": {
+                                          "type": "value",
+                                          "value": "mila"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "nod_7VwWTRM79R",
+                                "position": {
+                                  "x": -449,
+                                  "y": 392
+                                },
+                                "body": {
+                                  "type": "navigate",
+                                  "screenId": "scr_4PayITTc5A",
+                                  "mode": "replace"
+                                }
+                              },
+                              {
+                                "id": "nod_L1VV2idc1j",
+                                "position": {
+                                  "x": -142,
+                                  "y": 380
+                                },
+                                "body": {
+                                  "type": "terminate"
+                                }
+                              },
+                              {
+                                "id": "nod_pO4Es03zp1",
+                                "position": {
+                                  "x": 118,
+                                  "y": 159
+                                },
+                                "body": {
+                                  "type": "snackbar",
+                                  "message": "Erreur de login"
+                                }
+                              },
+                              {
+                                "id": "nod_vznE4hqDRm",
+                                "position": {
+                                  "x": 143,
+                                  "y": 356
+                                },
+                                "body": {
+                                  "type": "terminate"
+                                }
+                              },
+                              {
+                                "id": "nod_ehmKs-V7Ub",
+                                "position": {
+                                  "x": -2,
+                                  "y": -88
+                                },
+                                "body": {
+                                  "type": "dialog",
+                                  "title": "Are you sure?",
+                                  "message": "Username: {{state.username}} / Password: {{state.password}}",
+                                  "confirmLabel": "OK",
+                                  "cancelLabel": "Cancel"
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "nod_IRY_Az9-Pe",
+                                "port": "next",
+                                "to": "nod_d6SKP3j55P"
+                              },
+                              {
+                                "from": "nod_d6SKP3j55P",
+                                "port": "then",
+                                "to": "nod_7VwWTRM79R"
+                              },
+                              {
+                                "from": "nod_d6SKP3j55P",
+                                "port": "else",
+                                "to": "nod_L1VV2idc1j"
+                              },
+                              {
+                                "from": "nod_IRY_Az9-Pe",
+                                "port": "error",
+                                "to": "nod_pO4Es03zp1"
+                              },
+                              {
+                                "from": "nod_pO4Es03zp1",
+                                "port": "next",
+                                "to": "nod_vznE4hqDRm"
+                              },
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_ehmKs-V7Ub"
+                              },
+                              {
+                                "from": "nod_ehmKs-V7Ub",
+                                "port": "next",
+                                "to": "nod_IRY_Az9-Pe"
+                              }
+                            ],
+                            "start": {
+                              "x": 15,
+                              "y": -217
+                            }
+                          },
+                          "borderRadius": 12,
+                          "elevation": 1,
+                          "minHeight": 50
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "nod_kQX8OG1AaZ",
+                "type": "Divider",
+                "props": {},
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "nod_FMUB-C3PW9",
+            "type": "Padding",
+            "props": {
+              "padding": {
+                "top": 8,
+                "right": 24,
+                "bottom": 8,
+                "left": 24
+              }
+            },
+            "children": [
+              {
+                "id": "nod_XZ3-xwNEYt",
+                "type": "Row",
+                "props": {
+                  "mainAxisAlignment": "end",
+                  "crossAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "spacing": 0
+                },
+                "children": [
+                  {
+                    "id": "nod_751Ecr5mVk",
+                    "type": "Text",
+                    "props": {
+                      "text": "Don't have any account ? "
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "nod_Q2R3Lt2XSJ",
+                    "type": "Button",
+                    "props": {
+                      "label": "Create account",
+                      "variant": "text",
+                      "enabled": true,
+                      "onPressed": {
+                        "type": "navigate",
+                        "screenId": "scr_kJRaCs6-0B",
+                        "mode": "push"
+                      },
+                      "padding": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 4
+                      },
+                      "minHeight": 20
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "scaffold": {
+        "drawer": {
+          "title": "Menu",
+          "items": [
+            {
+              "icon": "home",
+              "label": "Home"
+            }
+          ]
+        },
+        "endDrawer": {
+          "title": "Filters",
+          "items": [
+            {
+              "icon": "filter_list",
+              "label": "Filter",
+              "onTap": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "nod_mV1D47CMtw",
+                    "position": {
+                      "x": 6,
+                      "y": 129
+                    },
+                    "body": {
+                      "type": "back"
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "start",
+                    "port": "next",
+                    "to": "nod_mV1D47CMtw"
+                  }
+                ],
+                "start": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        "backgroundColor": {
+          "hex": "#FFFFFF"
+        }
+      },
+      "route": "/login"
+    },
+    {
+      "id": "scr_kJRaCs6-0B",
+      "name": "Register",
+      "width": 393,
+      "height": 852,
+      "root": {
+        "id": "nod_e5_UPC3KRN",
+        "type": "Column",
+        "props": {
+          "mainAxisAlignment": "center",
+          "crossAxisAlignment": "end",
+          "mainAxisSize": "max",
+          "spacing": 2
+        },
+        "children": [
+          {
+            "id": "nod_eKkxVLwa7T",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "center",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_RNBAA6rteG",
+                "type": "Image",
+                "props": {
+                  "asset": "ast_NfRGi0-OCu",
+                  "fit": "cover",
+                  "width": 120,
+                  "height": 120
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "nod_FmKtsFbDOs",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_LS0TSenJ9U",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_gGFDhzWCL8",
+                    "type": "Container",
+                    "props": {
+                      "height": 45,
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "borderRadius": 12,
+                        "shape": "rectangle"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_M3YO59LVav",
+                        "type": "TextField",
+                        "props": {
+                          "hintText": "Username",
+                          "prefixIcon": "person",
+                          "prefixIconSize": 17,
+                          "border": "underline",
+                          "filled": true,
+                          "obscureText": false,
+                          "enabled": true,
+                          "keyboardType": "text",
+                          "hintStyle": {
+                            "fontSize": 13
+                          },
+                          "onChanged": {
+                            "type": "flow",
+                            "nodes": [
+                              {
+                                "id": "nod_eRjE89sq0a",
+                                "position": {
+                                  "x": 0,
+                                  "y": 150
+                                },
+                                "body": {
+                                  "type": "update",
+                                  "variableId": "var_sGbMQUv1wo",
+                                  "op": "set",
+                                  "value": {
+                                    "type": "event"
+                                  }
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_eRjE89sq0a"
+                              }
+                            ],
+                            "start": {
+                              "x": 0,
+                              "y": 0
+                            }
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nod_L2Z1qp3ISd",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_s2V_e7GrSk",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_p0wNXnEWG3",
+                    "type": "Container",
+                    "props": {
+                      "height": 45,
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "borderRadius": 12,
+                        "shape": "rectangle"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_zVIaHwjq3T",
+                        "type": "TextField",
+                        "props": {
+                          "hintText": "email",
+                          "prefixIcon": "email",
+                          "prefixIconSize": 17,
+                          "border": "underline",
+                          "filled": true,
+                          "obscureText": false,
+                          "enabled": true,
+                          "keyboardType": "text",
+                          "hintStyle": {
+                            "fontSize": 14
+                          },
+                          "onChanged": {
+                            "type": "flow",
+                            "nodes": [
+                              {
+                                "id": "nod_eRjE89sq0a",
+                                "position": {
+                                  "x": 0,
+                                  "y": 150
+                                },
+                                "body": {
+                                  "type": "update",
+                                  "variableId": "var_zmnMdDXK-p",
+                                  "op": "set",
+                                  "value": {
+                                    "type": "event"
+                                  }
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_eRjE89sq0a"
+                              }
+                            ],
+                            "start": {
+                              "x": 0,
+                              "y": 0
+                            }
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nod_dikBdRwPW9",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_l6zIPfxIqL",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_pqUr30DCnX",
+                    "type": "Container",
+                    "props": {
+                      "height": 45,
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "shape": "rectangle"
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_1UYU9L5Sak",
+                        "type": "TextField",
+                        "props": {
+                          "hintText": "Password",
+                          "prefixIcon": "lock",
+                          "prefixIconSize": 17,
+                          "suffixIcon": "visibility",
+                          "border": "underline",
+                          "filled": true,
+                          "obscureText": true,
+                          "enabled": true,
+                          "keyboardType": "text",
+                          "hintStyle": {
+                            "fontSize": 13
+                          },
+                          "onChanged": {
+                            "type": "flow",
+                            "nodes": [
+                              {
+                                "id": "nod_eRjE89sq0a",
+                                "position": {
+                                  "x": 0,
+                                  "y": 150
+                                },
+                                "body": {
+                                  "type": "update",
+                                  "variableId": "var_zmnMdDXK-p",
+                                  "op": "set",
+                                  "value": {
+                                    "type": "event"
+                                  }
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_eRjE89sq0a"
+                              }
+                            ],
+                            "start": {
+                              "x": 0,
+                              "y": 0
+                            }
+                          }
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "nod_jGMger7iFT",
+            "type": "Row",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "center",
+              "mainAxisSize": "max",
+              "spacing": 0
+            },
+            "children": [
+              {
+                "id": "nod_1zMl8jNS4V",
+                "type": "Expanded",
+                "props": {
+                  "flex": 1
+                },
+                "children": [
+                  {
+                    "id": "nod_t5UP05itBE",
+                    "type": "Container",
+                    "props": {
+                      "margin": {
+                        "top": 8,
+                        "right": 24,
+                        "bottom": 8,
+                        "left": 24
+                      },
+                      "decoration": {
+                        "color": {
+                          "hex": "#E0E0E0"
+                        },
+                        "borderRadius": 8
+                      }
+                    },
+                    "children": [
+                      {
+                        "id": "nod_Gznbe2MIO6",
+                        "type": "Button",
+                        "props": {
+                          "label": "Sign In",
+                          "variant": "filled",
+                          "enabled": true,
+                          "onPressed": {
+                            "type": "flow",
+                            "name": "loginFlow",
+                            "nodes": [
+                              {
+                                "id": "nod_IRY_Az9-Pe",
+                                "position": {
+                                  "x": -272,
+                                  "y": 37
+                                },
+                                "body": {
+                                  "type": "call",
+                                  "name": "signIn",
+                                  "args": [
+                                    {
+                                      "type": "variable",
+                                      "variableId": "var_sGbMQUv1wo"
+                                    },
+                                    {
+                                      "type": "variable",
+                                      "variableId": "var_zmnMdDXK-p"
+                                    }
+                                  ],
+                                  "await": true
+                                }
+                              },
+                              {
+                                "id": "nod_d6SKP3j55P",
+                                "position": {
+                                  "x": -296,
+                                  "y": 193
+                                },
+                                "body": {
+                                  "type": "if",
+                                  "condition": {
+                                    "type": "and",
+                                    "items": [
+                                      {
+                                        "type": "compare",
+                                        "left": {
+                                          "type": "variable",
+                                          "variableId": "var_sGbMQUv1wo"
+                                        },
+                                        "op": "eq",
+                                        "right": {
+                                          "type": "value",
+                                          "value": "mila"
+                                        }
+                                      },
+                                      {
+                                        "type": "compare",
+                                        "left": {
+                                          "type": "variable",
+                                          "variableId": "var_zmnMdDXK-p"
+                                        },
+                                        "op": "eq",
+                                        "right": {
+                                          "type": "value",
+                                          "value": "mila"
+                                        }
+                                      }
+                                    ]
+                                  }
+                                }
+                              },
+                              {
+                                "id": "nod_7VwWTRM79R",
+                                "position": {
+                                  "x": -449,
+                                  "y": 392
+                                },
+                                "body": {
+                                  "type": "navigate",
+                                  "screenId": "scr_4PayITTc5A",
+                                  "mode": "replace"
+                                }
+                              },
+                              {
+                                "id": "nod_L1VV2idc1j",
+                                "position": {
+                                  "x": -142,
+                                  "y": 380
+                                },
+                                "body": {
+                                  "type": "terminate"
+                                }
+                              },
+                              {
+                                "id": "nod_pO4Es03zp1",
+                                "position": {
+                                  "x": 118,
+                                  "y": 159
+                                },
+                                "body": {
+                                  "type": "snackbar",
+                                  "message": "Erreur de login"
+                                }
+                              },
+                              {
+                                "id": "nod_vznE4hqDRm",
+                                "position": {
+                                  "x": 143,
+                                  "y": 356
+                                },
+                                "body": {
+                                  "type": "terminate"
+                                }
+                              },
+                              {
+                                "id": "nod_ehmKs-V7Ub",
+                                "position": {
+                                  "x": -2,
+                                  "y": -88
+                                },
+                                "body": {
+                                  "type": "dialog",
+                                  "title": "Are you sure?",
+                                  "message": "This cannot be undone. {{state.username}}",
+                                  "confirmLabel": "OK",
+                                  "cancelLabel": "Cancel"
+                                }
+                              }
+                            ],
+                            "edges": [
+                              {
+                                "from": "nod_IRY_Az9-Pe",
+                                "port": "next",
+                                "to": "nod_d6SKP3j55P"
+                              },
+                              {
+                                "from": "nod_d6SKP3j55P",
+                                "port": "then",
+                                "to": "nod_7VwWTRM79R"
+                              },
+                              {
+                                "from": "nod_d6SKP3j55P",
+                                "port": "else",
+                                "to": "nod_L1VV2idc1j"
+                              },
+                              {
+                                "from": "nod_IRY_Az9-Pe",
+                                "port": "error",
+                                "to": "nod_pO4Es03zp1"
+                              },
+                              {
+                                "from": "nod_pO4Es03zp1",
+                                "port": "next",
+                                "to": "nod_vznE4hqDRm"
+                              },
+                              {
+                                "from": "start",
+                                "port": "next",
+                                "to": "nod_ehmKs-V7Ub"
+                              },
+                              {
+                                "from": "nod_ehmKs-V7Ub",
+                                "port": "next",
+                                "to": "nod_IRY_Az9-Pe"
+                              }
+                            ],
+                            "start": {
+                              "x": 15,
+                              "y": -217
+                            }
+                          },
+                          "borderRadius": 12,
+                          "elevation": 1,
+                          "minHeight": 50
+                        },
+                        "children": []
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": "nod_AbMP44rEAN",
+                "type": "Divider",
+                "props": {},
+                "children": []
+              }
+            ]
+          },
+          {
+            "id": "nod_PThH00G8vT",
+            "type": "Padding",
+            "props": {
+              "padding": {
+                "top": 8,
+                "right": 24,
+                "bottom": 8,
+                "left": 24
+              }
+            },
+            "children": [
+              {
+                "id": "nod_6XPmZKk9gM",
+                "type": "Row",
+                "props": {
+                  "mainAxisAlignment": "end",
+                  "crossAxisAlignment": "center",
+                  "mainAxisSize": "max",
+                  "spacing": 0
+                },
+                "children": [
+                  {
+                    "id": "nod_G-RPLUyWWs",
+                    "type": "Text",
+                    "props": {
+                      "text": "Already have any account ? "
+                    },
+                    "children": []
+                  },
+                  {
+                    "id": "nod_e0QIrSTrsi",
+                    "type": "Button",
+                    "props": {
+                      "label": "Login",
+                      "variant": "text",
+                      "enabled": true,
+                      "onPressed": {
+                        "type": "navigate",
+                        "screenId": "scr_nUD9cyT8BK",
+                        "mode": "replace"
+                      },
+                      "padding": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 4
+                      },
+                      "minHeight": 20
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "scaffold": {
+        "drawer": {
+          "title": "Menu",
+          "items": [
+            {
+              "icon": "home",
+              "label": "Home"
+            }
+          ]
+        },
+        "endDrawer": {
+          "title": "Filters",
+          "items": [
+            {
+              "icon": "filter_list",
+              "label": "Filter",
+              "onTap": {
+                "type": "flow",
+                "nodes": [
+                  {
+                    "id": "nod_mV1D47CMtw",
+                    "position": {
+                      "x": 6,
+                      "y": 129
+                    },
+                    "body": {
+                      "type": "back"
+                    }
+                  }
+                ],
+                "edges": [
+                  {
+                    "from": "start",
+                    "port": "next",
+                    "to": "nod_mV1D47CMtw"
+                  }
+                ],
+                "start": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            }
+          ]
+        },
+        "backgroundColor": {
+          "hex": "#FFFFFF"
+        }
+      },
+      "route": "/register"
+    },
+    {
+      "id": "scr_4PayITTc5A",
+      "name": "Home",
+      "width": 412,
+      "height": 915,
+      "root": {
+        "id": "nod_5nrSs1ygYG",
+        "type": "SingleChildScrollView",
+        "props": {
+          "scrollDirection": "vertical"
+        },
+        "children": [
+          {
+            "id": "nod_coJNI7XfuI",
+            "type": "Column",
+            "props": {
+              "mainAxisAlignment": "start",
+              "crossAxisAlignment": "stretch",
+              "mainAxisSize": "min",
+              "spacing": 0
+            },
+            "children": []
+          }
+        ]
+      },
+      "scaffold": {
+        "appBar": {
+          "title": "Title",
+          "centerTitle": false,
+          "automaticallyImplyLeading": false,
+          "elevation": 2,
+          "actions": []
+        },
+        "bottomNav": {
+          "items": [
+            {
+              "icon": "home",
+              "label": "Home"
+            },
+            {
+              "icon": "search",
+              "label": "Search"
+            }
+          ],
+          "selectedIndex": 0
+        }
+      },
+      "route": "/"
+    }
+  ],
+  "assets": [
+    {
+      "id": "ast_NfRGi0-OCu",
+      "name": "mica_logo.png",
+      "mimeType": "image/png",
+      "byteSize": 249576,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "components": [
+    {
+      "id": "cmp_EzGTW_HBDX",
+      "name": "Logo",
+      "root": {
+        "id": "nod_Te9_A_Zv80",
+        "type": "Row",
+        "props": {
+          "mainAxisAlignment": "center",
+          "crossAxisAlignment": "center",
+          "mainAxisSize": "max",
+          "spacing": 0
+        },
+        "children": [
+          {
+            "id": "nod_kRU3ZGJ0GG",
+            "type": "Image",
+            "props": {
+              "asset": "ast_NfRGi0-OCu",
+              "fit": "cover",
+              "width": 120,
+              "height": 120
+            },
+            "children": []
+          }
+        ]
+      },
+      "exposedProps": []
+    }
+  ]
+}
